@@ -7,6 +7,11 @@
 
 #include "zutil.h"
 
+#ifdef TMP_CAELYN_TRACE_CHECKSUMS
+/* Local modification (tmp_caelyn): call counter used by our profiling build. */
+unsigned long tmp_caelyn_adler32_calls = 0;
+#endif
+
 local uLong adler32_combine_ OF((uLong adler1, uLong adler2, z_off64_t len2));
 
 #define BASE 65521U     /* largest prime smaller than 65536 */
@@ -136,6 +141,9 @@ uLong ZEXPORT adler32(adler, buf, len)
     const Bytef *buf;
     uInt len;
 {
+#ifdef TMP_CAELYN_TRACE_CHECKSUMS
+    tmp_caelyn_adler32_calls++;
+#endif
     return adler32_z(adler, buf, len);
 }
 
