@@ -8,6 +8,11 @@
 #define ZLIB_INTERNAL
 #include "zlib.h"
 
+#ifdef TMP_CAELYN_TRACE_CHECKSUMS
+/* Local modification (tmp_caelyn): call counter used by our profiling build. */
+unsigned long tmp_caelyn_compress2_calls = 0;
+#endif
+
 /* ===========================================================================
      Compresses the source buffer into the destination buffer. The level
    parameter has the same meaning as in deflateInit.  sourceLen is the byte
@@ -31,6 +36,9 @@ int ZEXPORT compress2 (dest, destLen, source, sourceLen, level)
     const uInt max = (uInt)-1;
     uLong left;
 
+#ifdef TMP_CAELYN_TRACE_CHECKSUMS
+    tmp_caelyn_compress2_calls++;
+#endif
     left = *destLen;
     *destLen = 0;
 
