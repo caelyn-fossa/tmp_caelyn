@@ -168,6 +168,8 @@ int windowBits;
 
     /* extract wrap request from windowBits parameter */
     if (windowBits < 0) {
+        if (windowBits < -15)
+            return Z_STREAM_ERROR;
         wrap = 0;
         windowBits = -windowBits;
     }
@@ -765,8 +767,13 @@ int flush;
                 if (copy) {
                     if (state->head != Z_NULL &&
                         state->head->extra != Z_NULL &&
+<<<<<<< 882733b2c3854e3c894319956671eadaf756f772
                         state->length <= state->head->extra_len) { /* tmp_caelyn local guard */
                         len = state->head->extra_len - state->length;
+=======
+                        (len = state->head->extra_len - state->length) <
+                            state->head->extra_max) {
+>>>>>>> 53790cac3e3f3e68c8fdda5b614e4ec690b045f4
                         zmemcpy(state->head->extra + len, next,
                                 len + copy > state->head->extra_max ?
                                 state->head->extra_max - len : copy);
